@@ -1,0 +1,10 @@
+# Системные и редакторские файлы
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Локальные инструменты
+node_modules/
+.claude/
