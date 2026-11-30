@@ -1,3 +1,8 @@
+# Зависимости и сборка
+node_modules/
+dist/
+*.tsbuildinfo
+
 # Системные и редакторские файлы
 .DS_Store
 Thumbs.db
@@ -6,5 +11,4 @@ desktop.ini
 .idea/
 
 # Локальные инструменты
-node_modules/
 .claude/

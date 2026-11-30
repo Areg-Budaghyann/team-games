@@ -1,0 +1,143 @@
+/* =========================================================
+   Анимации SVG-иллюстраций игр (разметка — src/components/scenes/scenes.ts).
+   Пошаговые keyframes (башня, домино, конфетти) создаются в scenes.ts.
+   ========================================================= */
+.scene-box, .prop-box { display: block; width: 100%; height: 100%; }
+.scene-box > svg, .prop-box > svg { display: block; width: 100%; height: 100%; }
+
+.f-accent { fill: var(--accent); }
+.s-accent { stroke: var(--accent); }
+
+.sc-spark { transform-box: fill-box; transform-origin: center; animation: sc-twinkle 2.8s ease-in-out infinite; }
+
+/* Мост */
+.br-car {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: translate(240px, 184px);
+  animation: br-car 9s linear infinite;
+}
+.br-wheel { transform-box: fill-box; transform-origin: center; animation: br-wheel 9s linear infinite; }
+.pr-wheel { transform-box: fill-box; transform-origin: center; animation: sc-spin 1.2s linear infinite; }
+.br-egg { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-wobble .9s ease-in-out infinite alternate; }
+.br-sag { animation: br-sag 9s linear infinite; }
+.br-lines { opacity: 0; animation: br-lines 9s linear infinite; }
+.br-signal path { animation: sc-blink 1.4s ease-in-out infinite; }
+.br-signal path + path { animation-delay: .35s; }
+
+/* Башня */
+.tw-seg { animation-duration: 8s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+.tw-marker { transform: translateY(-278px); animation: tw-marker 8s ease-in-out infinite; }
+.tw-hand { transform-box: fill-box; transform-origin: center; animation: sc-spin 8s linear infinite; }
+.tw-fly { transform-box: fill-box; transform-origin: center; animation: sc-drift 5s ease-in-out infinite; }
+.tw-flag { transform-box: fill-box; transform-origin: 0 50%; animation: sc-flag .9s ease-in-out infinite alternate; }
+.tw-check { transform-box: fill-box; transform-origin: center; animation: tw-check 8s ease infinite; }
+
+/* Трубопровод */
+.pl-ball { transform: translate(182px, 211px); animation: pl-ball 7s linear infinite; }
+.pl-head { animation: sc-bob .9s ease-in-out infinite alternate; }
+.pl-conf, .dm-conf {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+.pl-conf { animation-duration: 7s; }
+.dm-conf { animation-duration: 8s; }
+
+/* Домино */
+.dm-piece {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation-duration: 8s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.dm-ball { transform: translate(280px, 149px); animation: dm-ball 8s linear infinite; }
+.dm-bell { transform-box: fill-box; transform-origin: 50% 0; animation: dm-bell 8s ease-in-out infinite; }
+.dm-arcs { opacity: 0; animation: dm-arcs 8s linear infinite; }
+
+/* Пауза, когда сцена за пределами экрана */
+.is-paused, .is-paused * { animation-play-state: paused !important; }
+
+@keyframes br-car {
+  0%        { transform: translate(52px, 196px) rotate(0deg); opacity: 0; }
+  5%        { transform: translate(52px, 196px) rotate(0deg); opacity: 1; }
+  12%       { transform: translate(52px, 196px) rotate(0deg); }
+  21%       { transform: translate(104px, 196px) rotate(0deg); }
+  23.5%     { transform: translate(116px, 190px) rotate(-26deg); }
+  26%       { transform: translate(128px, 184px) rotate(0deg); }
+  47%       { transform: translate(240px, 188px) rotate(0deg); }
+  68%       { transform: translate(352px, 184px) rotate(0deg); }
+  70.5%     { transform: translate(364px, 190px) rotate(26deg); }
+  73%       { transform: translate(376px, 196px) rotate(0deg); }
+  82%       { transform: translate(424px, 196px) rotate(0deg); opacity: 1; }
+  90%       { transform: translate(424px, 196px) rotate(0deg); opacity: 1; }
+  96%, 100% { transform: translate(424px, 196px) rotate(0deg); opacity: 0; }
+}
+@keyframes br-wheel { 0%, 12% { transform: rotate(0deg); } 82%, 100% { transform: rotate(2160deg); } }
+@keyframes br-sag { 0%, 26% { transform: translateY(0); } 47% { transform: translateY(4px); } 68%, 100% { transform: translateY(0); } }
+@keyframes br-lines { 0%, 12% { opacity: 0; } 14%, 80% { opacity: .5; } 82%, 100% { opacity: 0; } }
+
+@keyframes tw-check {
+  0%, 60%   { transform: scale(0); opacity: 0; }
+  64%       { transform: scale(1.18); opacity: 1; }
+  67%, 88%  { transform: scale(1); opacity: 1; }
+  92%, 100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes pl-ball {
+  0%        { transform: translate(38px, 191px); opacity: 0; }
+  5%        { opacity: 1; }
+  9%        { transform: translate(38px, 191px); }
+  20%       { transform: translate(118px, 199px); }
+  23%       { transform: translate(142px, 207px); }
+  34%       { transform: translate(222px, 215px); }
+  37%       { transform: translate(246px, 223px); }
+  48%       { transform: translate(326px, 231px); }
+  51%       { transform: translate(350px, 239px); }
+  62%       { transform: translate(430px, 247px); }
+  65%       { transform: translate(452px, 260px); opacity: 1; }
+  68%, 100% { transform: translate(459px, 284px); opacity: 0; }
+}
+
+@keyframes dm-ball {
+  0%, 33%   { transform: translate(280px, 149px); opacity: 1; }
+  37%       { transform: translate(301px, 149px); }
+  38.5%     { transform: translate(312px, 150px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  49%       { transform: translate(406px, 250px); }
+  51%       { transform: translate(400px, 243.5px); }
+  53%, 84%  { transform: translate(406px, 250px); opacity: 1; }
+  89%       { transform: translate(406px, 250px); opacity: 0; }
+  90%       { transform: translate(280px, 149px); opacity: 0; }
+  96%, 100% { transform: translate(280px, 149px); opacity: 1; }
+}
+@keyframes dm-bell {
+  0%, 49%   { transform: rotate(0deg); }
+  51.5%     { transform: rotate(-24deg); }
+  55%       { transform: rotate(5deg); }
+  58.5%     { transform: rotate(-12deg); }
+  62%       { transform: rotate(3deg); }
+  65.5%     { transform: rotate(-5deg); }
+  69%, 100% { transform: rotate(0deg); }
+}
+@keyframes dm-arcs { 0%, 49% { opacity: 0; } 51%, 66% { opacity: 1; } 72%, 100% { opacity: 0; } }
+
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+@keyframes sc-wobble { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes sc-blink { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+@keyframes sc-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes sc-drift {
+  0%, 100% { transform: translate(0, 0) rotate(-12deg); }
+  50%      { transform: translate(8px, -12px) rotate(10deg); }
+}
+@keyframes sc-flag { from { transform: scaleX(1) skewY(0deg); } to { transform: scaleX(.82) skewY(7deg); } }
+@keyframes sc-twinkle {
+  0%, 100% { transform: scale(.6) rotate(0deg); opacity: .45; }
+  50%      { transform: scale(1.1) rotate(45deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-box *, .prop-box * { animation: none !important; }
+}
