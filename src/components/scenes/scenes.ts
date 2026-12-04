@@ -2,7 +2,7 @@
    Анимированные иллюстрации игр — оригинальная SVG-графика, без внешних файлов.
 
    renderScene(name, label) → строка <svg> для карточек и страниц игр
-     name: 'bridge' | 'tower' | 'pipeline' | 'domino'
+     name: 'bridge' | 'tower' | 'pipeline' | 'domino' | 'eggdrop'
    renderProp(name) → небольшие «стикеры» для первого экрана
      egg | sheet | car | domino | pipe
 
@@ -112,6 +112,7 @@ export function injectSceneKeyframes() {
 
   css += confettiKeyframes('dm', 50, 66, 74)
   css += confettiKeyframes('pl', 66, 80, 88, 0.7, -14)
+  css += confettiKeyframes('ed', 64, 76, 86)
 
   const style = document.createElement('style')
   style.id = 'scene-keyframes'
@@ -120,7 +121,7 @@ export function injectSceneKeyframes() {
 }
 
 /* =========================================================
-   Сцена 1 — «Хрупкий груз»: мост между столами и машинка с яйцом
+   Сцена 1 — «Крепкий мост»: мост между столами и машинка с грузом
    ========================================================= */
 
 function table(x1: number, x2: number) {
@@ -159,12 +160,12 @@ function carParts(moving: boolean) {
     <rect x="-30" y="-23" width="60" height="4" rx="2" fill="${INK}" opacity=".18"/>
     <circle cx="30" cy="-19" r="3" fill="#FFE58A" stroke="${INK}" stroke-width="2"/>
     ${wheel(-19, wheelCls)}${wheel(19, wheelCls)}
-    <rect x="-13" y="-48" width="26" height="8" rx="3" fill="#F7E7B6" stroke="${INK}" stroke-width="2.5"/>
-    <g class="br-egg">
-      <ellipse cx="0" cy="-63" rx="12" ry="16" fill="#FFF8EC" stroke="${INK}" stroke-width="3"/>
-      <ellipse cx="-4.5" cy="-69" rx="3" ry="5" fill="#FFFFFF"/>
-      <circle cx="-4" cy="-61" r="1.8" fill="${INK}"/>
-      <circle cx="4" cy="-61" r="1.8" fill="${INK}"/>
+    <g class="br-cargo">
+      <rect x="-14" y="-60" width="28" height="20" rx="3" fill="${WOOD}" stroke="${INK}" stroke-width="3"/>
+      <path d="M-14 -50 H14 M-5 -60 V-40 M5 -60 V-40" stroke="${WOOD_D}" stroke-width="2.4"/>
+      <rect x="-9" y="-75" width="18" height="15" rx="4" fill="#5B5F7A" stroke="${INK}" stroke-width="3"/>
+      <path d="M-4 -75 V-80 Q0 -84 4 -80 V-75" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <text x="0" y="-64" text-anchor="middle" font-family="Unbounded Variable, Unbounded, sans-serif" font-size="7" font-weight="700" fill="#fff">kg</text>
     </g>`
 }
 
@@ -396,6 +397,70 @@ function domino(label: string) {
   `)
 }
 
+
+/* =========================================================
+   Сцена 5 — «Спасите яйцо»: капсула с яйцом падает с 3 метров,
+   раскрывает парашют и мягко садится на мишень
+   ========================================================= */
+
+function eggdrop(label: string) {
+  // Рулетка-шкала высоты слева
+  let ticks = ''
+  for (let y = 292, i = 0; y >= 50; y -= 11, i++) ticks += `M56 ${y} H${i % 4 === 0 ? 68 : 63} `
+  // Каркас капсулы из трубочек: локальные координаты, (0,0) — середина низа
+  const cage = [
+    stick(-22, 0, 22, 0, 3), stick(-22, -44, 22, -44, 3),
+    stick(-22, 0, -22, -44, 3), stick(22, 0, 22, -44, 3),
+    stick(-22, -22, -14, -22, 2.4, WOOD), stick(14, -22, 22, -22, 2.4, WOOD),
+  ].join('')
+  return wrap('eggdrop', label, `
+    ${floorLine(10, 470, 300)}
+    <rect x="50" y="44" width="22" height="252" rx="3" fill="#FFE39A" stroke="${INK}" stroke-width="2.5"/>
+    <path d="${ticks}" stroke="${INK}" stroke-width="1.6"/>
+    <g transform="translate(26 160)">
+      <rect x="-22" y="-14" width="44" height="28" rx="14" fill="${INK}"/>
+      <text x="0" y="5" text-anchor="middle" font-family="Unbounded Variable, Unbounded, sans-serif" font-size="13" font-weight="700" fill="#fff">3 m</text>
+    </g>
+    ${stick(61, 36, 290, 36, 5)}
+    <rect x="252" y="30" width="16" height="16" rx="4" class="f-accent" stroke="${INK}" stroke-width="3"/>
+    <ellipse cx="260" cy="300" rx="78" ry="11" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
+    <ellipse class="f-accent" cx="260" cy="300" rx="50" ry="7" opacity=".35"/>
+    <ellipse class="f-accent" cx="260" cy="300" rx="22" ry="3.5" stroke="${INK}" stroke-width="2"/>
+    <g transform="translate(402 296)">
+      ${stick(-30, -2, 34, -10, 3)}${stick(-26, -10, 38, -4, 3, WOOD)}
+      <circle cx="44" cy="-14" r="12" fill="#9AA3BF" stroke="${INK}" stroke-width="3"/>
+      <circle cx="44" cy="-14" r="5" fill="${PAPER}" stroke="${INK}" stroke-width="2.5"/>
+    </g>
+    <g class="ed-drop">
+      <g class="ed-lines" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity="0">
+        <line x1="-34" y1="-70" x2="-34" y2="-50"/><line x1="34" y1="-78" x2="34" y2="-54"/><line x1="-40" y1="-34" x2="-40" y2="-20"/>
+      </g>
+      <g class="ed-chute">
+        <path d="M-22 -44 L-48 -96 M-8 -44 L-18 -100 M8 -44 L18 -100 M22 -44 L48 -96" stroke="${INK}" stroke-width="1.8" fill="none"/>
+        <path class="f-accent" d="M-52 -96 Q-50 -138 0 -140 Q50 -138 52 -96 Q39 -104 26 -96 Q13 -104 0 -96 Q-13 -104 -26 -96 Q-39 -104 -52 -96 Z" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-26 -97 Q-24 -128 0 -139 M26 -97 Q24 -128 0 -139" fill="none" stroke="${INK}" stroke-width="2" opacity=".35"/>
+      </g>
+      <g class="ed-pack">
+        <rect x="-11" y="-56" width="22" height="13" rx="5" class="f-accent" stroke="${INK}" stroke-width="2.5"/>
+      </g>
+      <g class="ed-capsule">
+        <ellipse cx="0" cy="-21" rx="11" ry="15" fill="#FFF8EC" stroke="${INK}" stroke-width="3"/>
+        <ellipse cx="-4" cy="-27" rx="2.6" ry="4.4" fill="#fff"/>
+        <circle cx="-4" cy="-19" r="1.8" fill="${INK}"/><circle cx="4" cy="-19" r="1.8" fill="${INK}"/>
+        ${cage}
+      </g>
+    </g>
+    <g transform="translate(330 236)">
+      <g class="ed-ok">
+        <circle r="17" fill="#12B886" stroke="${INK}" stroke-width="3"/>
+        <path d="M-7.5 0.5 L-2 6 L8 -5.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    ${confetti('ed', 260, 262, 8)}
+    ${sparkles([[150, 92, 0.8, 0.3], [400, 70, 0.9, 1.2], [370, 170, 0.6, 2]])}
+  `)
+}
+
 /* =========================================================
    Стикеры для первого экрана (viewBox 120×120)
    ========================================================= */
@@ -458,7 +523,7 @@ export type PropName = keyof typeof PROPS
 
 /* ---------- публичный API ---------- */
 
-const BUILDERS: Record<SceneName, (label: string) => string> = { bridge, tower, pipeline, domino }
+const BUILDERS: Record<SceneName, (label: string) => string> = { bridge, tower, pipeline, domino, eggdrop }
 
 export function renderScene(name: SceneName, label = ''): string {
   return BUILDERS[name]?.(label) ?? ''

@@ -8,13 +8,13 @@
    2) добавьте блок текстов с тем же id в КАЖДЫЙ файл локали
       (TypeScript подскажет, если где-то забыли);
    3) scene — одна из иллюстраций в src/components/scenes/scenes.ts
-      ('bridge' | 'tower' | 'pipeline' | 'domino') или ваша новая.
+      ('bridge' | 'tower' | 'pipeline' | 'domino' | 'eggdrop') или ваша новая.
    ========================================================= */
 
 import type { CSSProperties } from 'react'
 
 export type Category = 'creative' | 'strategy' | 'active'
-export type SceneName = 'bridge' | 'tower' | 'pipeline' | 'domino'
+export type SceneName = 'bridge' | 'tower' | 'pipeline' | 'domino' | 'eggdrop'
 
 export interface Video {
   /** id из ссылки youtube.com/watch?v=<id> */
@@ -46,7 +46,7 @@ export interface Game {
 
 export const GAMES = [
   {
-    id: 'fragile-cargo',
+    id: 'strong-bridge',
     scene: 'bridge',
     accent: '#FF7A1A', accentSoft: '#FFE6D2', accentInk: '#B4410C', accentGlow: '#FFA866',
     categories: ['creative', 'strategy'],
@@ -109,6 +109,23 @@ export const GAMES = [
       { id: 'Dq2UR-gCsYM', author: 'Montee Teambuilding & Events', title: 'Domino Day — Mega Chain Reaction Team Event' },
     ],
   },
+  {
+    id: 'egg-drop',
+    scene: 'eggdrop',
+    accent: '#F0407A', accentSoft: '#FFE0EA', accentInk: '#B81D55', accentGlow: '#FF8DB2',
+    categories: ['creative', 'strategy'],
+    players: { min: 10, max: 150 },
+    teamSize: { min: 4, max: 6 },
+    duration: { min: 60, max: 90 },
+    space: 40,
+    price: { from: 500, groupUpTo: 20, perExtra: 15 },
+    // Примеры формата Egg Drop от других организаторов — замените на свои, когда снимете.
+    videos: [
+      { id: 'FJ35g0_UIEM', author: 'Sydney Corporate Training', title: 'Team building — the Egg Drop' },
+      { id: 'X1grMufcYYY', author: 'YouTube', title: 'Egg Drop Challenge: Team Building' },
+      { id: '6c4LFAfz9PU', author: 'YouTube', title: 'Egg Drop Team Building Game' },
+    ],
+  },
 ] as const satisfies readonly Game[]
 
 export type GameId = (typeof GAMES)[number]['id']
@@ -116,8 +133,12 @@ export type GameId = (typeof GAMES)[number]['id']
 export const CATEGORIES = ['all', 'creative', 'strategy', 'active'] as const
 export type CategoryFilter = (typeof CATEGORIES)[number]
 
+/** Старые адреса игр → новые, чтобы ранее разосланные ссылки продолжали работать */
+const LEGACY_IDS: Record<string, string> = { 'fragile-cargo': 'strong-bridge' }
+
 export function findGame(id: string | undefined): Game | undefined {
-  return (GAMES as readonly Game[]).find((g) => g.id === id)
+  const real = (id && LEGACY_IDS[id]) || id
+  return (GAMES as readonly Game[]).find((g) => g.id === real)
 }
 
 /** CSS-переменные акцента для блока игры */

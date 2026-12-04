@@ -5,7 +5,7 @@ import type { Locale } from './ru'
 export const en: Locale = {
   meta: {
     title: '{brand} — team-building games for corporate events',
-    description: 'Four hands-on indoor team games for corporate events: an egg-carrying bridge, a paper skyscraper, a human pipeline and a giant domino chain reaction. We bring the props, the host and the prizes.',
+    description: 'Five hands-on indoor team games for corporate events: a car-carrying bridge, an egg drop, a paper skyscraper, a human pipeline and a giant domino chain reaction. We bring the props, the host and the prizes.',
   },
   nav: {
     games: 'Games',
@@ -23,7 +23,7 @@ export const en: Locale = {
     eyebrow: 'Indoor team building · 10–300 people',
     title: 'Gather your team.',
     titleAccent: 'Build the impossible.',
-    subtitle: 'Four hands-on team games for corporate events in any venue: an egg-carrying bridge, a paper skyscraper, a human pipeline and an office-wide chain reaction. We bring the props, host the game and crown the winners.',
+    subtitle: 'Five hands-on team games for corporate events in any venue: a bridge for a remote-control car, a three-metre egg drop, a paper skyscraper, a human pipeline and an office-wide chain reaction. We bring the props, host the game and crown the winners.',
     ctaPrimary: 'Choose a game',
     ctaSecondary: 'Get a quote',
     ring: 'team games • for corporate events • ',
@@ -35,7 +35,7 @@ export const en: Locale = {
   },
   marquee: ['Team spirit', 'Creativity', 'Strategy', 'Movement', 'Trust', 'Engineering', 'Excitement', 'Belly laughs'],
   stats: [
-    { value: '4', label: 'games for any venue' },
+    { value: '5', label: 'games for any venue' },
     { value: '10–300', label: 'people at once' },
     { value: '45–180', label: 'minutes per game' },
     { value: '100%', label: 'of the props are on us' },
@@ -64,7 +64,7 @@ export const en: Locale = {
   },
   bundle: {
     title: 'Grand Tournament',
-    text: 'Combine 2–4 games into one tournament: overall standings, a cup for the winning team and up to 15% off.',
+    text: 'Combine 2–5 games into one tournament: overall standings, a cup for the winning team and up to 15% off.',
     cta: 'Build a tournament',
   },
   how: {
@@ -92,8 +92,8 @@ export const en: Locale = {
     eyebrow: 'questions',
     title: 'Frequently asked questions',
     items: [
-      { q: 'How much space do we need?', a: 'It depends on the game and the headcount. For a group of 20, a 40–60 m² room is usually enough. Human Pipeline needs a track of 15 m or more; Domino Effect needs tables (we can bring ours).' },
-      { q: 'Can we play several games at one event?', a: 'Yes. We’ll put together a tournament of 2–4 games with overall standings, one host and a single awards ceremony. Book three or more games and get up to 15% off.' },
+      { q: 'How much space do we need?', a: 'It depends on the game and the headcount. For a group of 20, a 40–60 m² room is usually enough. Egg Drop needs 3 m of height — a tall room, a balcony or a staircase will do. Human Pipeline needs a track of 15 m or more; Domino Effect needs tables (we can bring ours).' },
+      { q: 'Can we play several games at one event?', a: 'Yes. We’ll put together a tournament of 2–5 games with overall standings, one host and a single awards ceremony. Book three or more games and get up to 15% off.' },
       { q: 'Do players need to be fit?', a: 'No. The games suit any age and fitness level. Human Pipeline is the most active one, but even there coordination matters more than speed.' },
       { q: 'Do you come to us?', a: 'Yes — to your office, conference room, hotel or out-of-town venue. All we need is a room of the right size.' },
       { q: 'How far in advance should we book?', a: 'Ideally 2–3 weeks ahead. We also take last-minute requests — message us and we’ll check availability.' },
@@ -192,20 +192,19 @@ export const en: Locale = {
 
   /* ---------- GAMES ---------- */
   games: {
-    'fragile-cargo': {
-      name: 'Fragile Cargo',
-      tagline: 'Build the bridge. Drive the car. Save the egg.',
-      short: 'Teams build a bridge between two tables out of skewers, craft sticks and paper. Then a remote-control car with a raw egg on its roof drives across — the bridge has to hold and the egg has to survive.',
+    'strong-bridge': {
+      name: 'Strong Bridge',
+      tagline: 'Build a bridge that can carry the car. Then add some cargo.',
+      short: 'Teams build a bridge between two tables out of skewers, craft sticks and paper. A remote-control car drives across, carrying more cargo with every run. Whose bridge holds the most?',
       about: [
-        'Two tables are two cliffs with a 60–80 cm gap in between. Every team gets the same kit: wooden skewers, craft sticks, paper, masking tape and string. In 40 minutes they have to design and build a bridge that a remote-control car can cross — with a raw egg riding on its roof.',
-        'Builders own the structure, the pilot owns the driving, and the captain makes sure everything is ready on time. At the finale the whole room holds its breath as the car rolls onto the bridge… and that’s exactly when you see how well a team communicates and trusts each other.',
+        'Two tables are two cliffs with a 60–80 cm gap in between. Every team gets the same kit: wooden skewers, craft sticks, paper, masking tape and string. In 40 minutes they have to design and build a bridge that a remote-control car can cross.',
+        'One crossing is just the start. After every successful run, extra weight goes on the car and the bridge is tested again — until it gives up. Builders own the structure, the pilot owns the driving, and the captain makes sure everything is ready on time. The whole room watches the bridge bend under the next weight… and that’s exactly when you see how well a team communicates and trusts each other.',
       ],
       weBring: [
         'Remote-control cars — one per team, plus spare batteries',
         'Build kits: 150 skewers, 50 craft sticks, A4 paper, masking tape and string',
-        'Raw eggs (with spares) and “nests” to mount them on the car',
-        'Tape measure, on-screen timer and a scoreboard',
-        'Floor protection film — just in case the finale gets dramatic',
+        'A set of cargo weights for the car — from 100 to 500 grams',
+        'Tape measure, scales, on-screen timer and a scoreboard',
       ],
       youProvide: [
         'A room of 40 m² or more for a group of up to 20',
@@ -216,13 +215,13 @@ export const en: Locale = {
         { title: 'Briefing', time: '10 min', text: 'The host explains the rules; people split into teams of 5–8 and choose a captain and a pilot.' },
         { title: 'Design', time: '10 min', text: 'Teams get their kits and sketch the bridge. No building yet — just thinking and arguing.' },
         { title: 'Build', time: '40 min', text: 'The bridge goes up between the tables while the pilot practises on a test track: speeding up, braking, climbing the ramp.' },
-        { title: 'The test', time: '15 min', text: 'The egg is fixed to the car’s roof and the pilot drives it across the bridge. One attempt — the whole room cheers.' },
+        { title: 'The test', time: '15 min', text: 'The pilot drives the car across the bridge. Made it? More cargo goes on, and the run is repeated for as long as the bridge holds.' },
         { title: 'Awards', time: '10 min', text: 'Scores, prizes and a short debrief: what helped the team and what got in the way.' },
       ],
-      winner: 'The team whose car crosses the bridge with the egg intact wins. In case of a tie, the faster run and the bridge that used fewer materials take it. There’s a separate prize for the most beautiful bridge.',
+      winner: 'The team whose bridge carried the car with the heaviest load wins. In case of a tie, the bridge that used fewer materials takes it. There’s a separate prize for the most beautiful bridge.',
       variations: [
         'Two halves: two teams build their own halves and have to join them in the middle',
-        'Growing cargo: after every successful run, another egg is added to the car',
+        'Wider gap: after every round the tables move another 10 cm apart',
         'Budget mode: materials are bought with game currency earned in mini-challenges',
       ],
       skills: ['Engineering thinking', 'Role distribution', 'Working under pressure', 'Trust'],
@@ -329,6 +328,41 @@ export const en: Locale = {
         'A 60-minute mini format for groups of up to 20',
       ],
       skills: ['Problem solving', 'Cross-team collaboration', 'Creativity', 'Attention to detail'],
+    },
+    'egg-drop': {
+      name: 'Egg Drop',
+      tagline: 'A three-metre free fall. The egg has to survive.',
+      short: 'A raw egg is released from a height of three metres and falls freely — no throwing, no strings. Teams build a structure out of straws, paper, tape and balloons that softens the impact and lands the egg in one piece.',
+      about: [
+        'The task is simple and sneaky: in 40 minutes, turn a limited kit of materials into a “capsule” for a raw egg. Then the host climbs to a height of 3 metres — a stepladder, a balcony or a stairwell — and simply lets go. No throwing, no pushing: just free fall and gravity. The egg has to land without a single crack.',
+        'Teams try all kinds of ideas: a parachute made from a bag, balloon shock absorbers, a straw frame, crumpled-paper cushions. Materials are bought with game currency, and that’s where the arguments begin: is it reliability or savings that matters more? At the finale the whole room counts “three, two, one…” and holds its breath while the host opens the capsule.',
+      ],
+      weBring: [
+        'Raw eggs — with plenty of spares for practice drops',
+        'Material kits: straws, A4 paper, masking tape, string, balloons, bags for parachutes, cups',
+        'A safe 3-metre stepladder or platform and a tape measure, so the height is the same for everyone',
+        'A landing target and floor protection film',
+        'On-screen timer, a scoreboard and prizes',
+      ],
+      youProvide: [
+        'A room with a ceiling of 3.5 m or more — or a balcony, gallery or stairwell',
+        'About 1.5×1.5 m of building space per team and a 3×3 m landing zone',
+        'A screen or TV for the timer — optional',
+      ],
+      steps: [
+        { title: 'Briefing', time: '10 min', text: 'Rules and teams of 4–6. Every team gets its own egg and a starting budget.' },
+        { title: 'Design', time: '10 min', text: 'Sketch the capsule and “buy” materials in the game shop. The less you spend, the bigger the bonus.' },
+        { title: 'Build', time: '35 min', text: 'Teams assemble their structure. Halfway through there’s one practice drop from 1 metre to test the idea.' },
+        { title: 'The big drop', time: '15 min', text: 'The host releases the capsules one by one from 3 metres. Each egg is taken out and checked in front of everyone.' },
+        { title: 'Awards', time: '10 min', text: 'Scores, prizes and a debrief: which solutions worked and how the team got there.' },
+      ],
+      winner: 'Every team whose egg survives the fall without a crack makes the final. Among them, the cheapest capsule wins; in case of a tie, the one that landed closest to the centre of the target. There’s a separate prize for the boldest design.',
+      variations: [
+        'Higher and higher: surviving capsules are dropped from 4 and 5 metres until only one is left',
+        'No parachute: bags and fabric are banned — cushioning only',
+        'Precision landing: bonus points for hitting the centre of the target',
+      ],
+      skills: ['Engineering thinking', 'Creativity', 'Working with limited resources', 'Decision making'],
     },
   },
 }

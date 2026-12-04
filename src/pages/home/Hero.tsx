@@ -19,6 +19,8 @@ const CARD_LAYOUT = [
   { rotate: 4, depth: 30, className: 'translate-y-10' },
   { rotate: 3, depth: 26, className: '' },
   { rotate: -4, depth: 14, className: 'translate-y-10' },
+  // пятая карточка — по центру под сеткой 2×2
+  { rotate: 2, depth: 22, className: 'col-span-2 mx-auto mt-12 w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)]' },
 ]
 
 function HeroCard({ game, index, mx, my }: { game: Game; index: number; mx: MotionValue<number>; my: MotionValue<number> }) {
@@ -159,10 +161,11 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 1.1, ease: EASE }}
-            className="pointer-events-none absolute -top-10 -left-4 z-20 hidden items-start gap-1 sm:flex"
+            className="pointer-events-none absolute bottom-24 left-0 z-20 hidden flex-col items-start gap-1 sm:flex"
           >
-            <Prop name="egg" className="size-20 -rotate-12 drop-shadow-xl" />
-            <span className="glass mt-3 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap text-white">{L.hero.notes.egg}</span>
+            {/* рядом с карточкой «Спасите яйцо» */}
+            <span className="glass rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap text-white">{L.hero.notes.egg}</span>
+            <Prop name="egg" className="ml-4 size-20 -rotate-12 drop-shadow-xl" />
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.5 }}
