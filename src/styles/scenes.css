@@ -56,7 +56,7 @@
 .dm-bell { transform-box: fill-box; transform-origin: 50% 0; animation: dm-bell 8s ease-in-out infinite; }
 .dm-arcs { opacity: 0; animation: dm-arcs 8s linear infinite; }
 
-/* Хрупкое яйцо: цикл 6 с — висит, свободно падает, раскрывает парашют, садится */
+/* Хрупкий груз: цикл 6 с — висит, свободно падает, раскрывает парашют, садится */
 .ed-drop {
   transform-box: view-box;
   transform-origin: 0 0;

@@ -91,7 +91,7 @@ export const en: Locale = {
     eyebrow: 'questions',
     title: 'Frequently asked questions',
     items: [
-      { q: 'How much space do we need?', a: 'It depends on the game and the headcount. For a group of 20, a 40–60 m² room is usually enough. Fragile Egg needs 3 m of height — a tall room, a balcony or a staircase will do. Domino Effect needs tables (we can bring ours).' },
+      { q: 'How much space do we need?', a: 'It depends on the game and the headcount. For a group of 20, a 40–60 m² room is usually enough. Fragile Cargo needs 3 m of height — a tall room, a balcony or a staircase will do. Domino Effect needs tables (we can bring ours).' },
       { q: 'Can we play several games at one event?', a: 'Yes. We’ll put together a tournament of 2–4 games with overall standings, one host and a single awards ceremony. Book three or more games and get up to 15% off.' },
       { q: 'Do players need to be fit?', a: 'No. The games suit any age and fitness level: teamwork matters more than speed or strength.' },
       { q: 'Do you come to us?', a: 'Yes — to your office, conference room, hotel or out-of-town venue. All we need is a room of the right size.' },
@@ -295,7 +295,7 @@ export const en: Locale = {
       skills: ['Problem solving', 'Cross-team collaboration', 'Creativity', 'Attention to detail'],
     },
     'egg-drop': {
-      name: 'Fragile Egg',
+      name: 'Fragile Cargo',
       tagline: 'A three-metre free fall. The egg has to survive.',
       short: 'A raw egg is released from a height of three metres and falls freely — no throwing, no strings. Teams build a structure out of straws, paper, tape and balloons that softens the impact and lands the egg in one piece.',
       about: [
