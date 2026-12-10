@@ -154,16 +154,7 @@ export function Hero() {
             <RotatingBadge text={L.hero.ring} className="size-full" />
           </motion.div>
 
-          {/* Стикеры с подписями */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 1.1, ease: EASE }}
-            className="pointer-events-none absolute -top-10 -left-4 z-20 hidden items-start gap-1 sm:flex"
-          >
-            <Prop name="egg" className="size-20 -rotate-12 drop-shadow-xl" />
-            <span className="glass mt-3 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap text-white">{L.hero.notes.egg}</span>
-          </motion.div>
+          {/* Стикер с подписью */}
           <motion.div
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}

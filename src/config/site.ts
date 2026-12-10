@@ -21,6 +21,7 @@ export const SITE = {
   languages: [
     { code: 'ru', label: 'RU', name: 'Русский', locale: 'ru-RU' },
     { code: 'en', label: 'EN', name: 'English', locale: 'en-US' },
+    { code: 'hy', label: 'HY', name: 'Հայերեն', locale: 'hy-AM' },
   ] satisfies LanguageOption[] as LanguageOption[],
 
   // Валюта цен (ISO-код: USD, EUR, RUB, AMD, KZT, GEL …). Сами цены — в src/data/games.ts

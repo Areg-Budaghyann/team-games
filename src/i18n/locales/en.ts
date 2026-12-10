@@ -28,7 +28,6 @@ export const en: Locale = {
     ctaSecondary: 'Get a quote',
     ring: 'team games • for corporate events • ',
     notes: {
-      egg: 'the egg must survive!',
       paper: 'A4 paper only',
     },
     cardsLabel: 'Games we run',

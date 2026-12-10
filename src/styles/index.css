@@ -6,13 +6,15 @@
 @import "tailwindcss";
 @import "@fontsource-variable/unbounded";
 @import "@fontsource-variable/onest";
+@import "@fontsource-variable/noto-sans-armenian";
 /* В слое base, чтобы классы Tailwind (size-20 и т. п.) могли переопределять размеры иллюстраций */
 @import "./scenes.css" layer(base);
 
 @theme {
-  /* Шрифты: Unbounded — заголовки, Onest — текст (оба с кириллицей) */
-  --font-sans: "Onest Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Unbounded Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Шрифты: Unbounded — заголовки, Onest — текст (оба с кириллицей).
+     В них нет армянских букв — их берём из Noto Sans Armenian (грузится, только когда на странице есть армянский текст). */
+  --font-sans: "Onest Variable", "Noto Sans Armenian Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Unbounded Variable", "Onest Variable", "Noto Sans Armenian Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Тёмная палитра (первый экран, подвал, акцентные блоки) */
   --color-ink: #0E0C1B;
@@ -104,7 +106,9 @@
     overflow-wrap: break-word;
   }
   h1, h2, h3 { text-wrap: balance; }
-  p, li { text-wrap: pretty; }
+  /* anywhere: очень длинное слово (в армянском бывают по 20 букв) переносится,
+     только если не влезает в строку, и не распирает колонку на узком экране */
+  p, li { text-wrap: pretty; overflow-wrap: anywhere; }
   ::selection { background: var(--color-yolk); color: var(--color-ink); }
   :focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; border-radius: 6px; }
   [id] { scroll-margin-top: 96px; }
