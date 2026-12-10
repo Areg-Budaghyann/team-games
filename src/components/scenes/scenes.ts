@@ -2,7 +2,7 @@
    Анимированные иллюстрации игр — оригинальная SVG-графика, без внешних файлов.
 
    renderScene(name, label) → строка <svg> для карточек и страниц игр
-     name: 'bridge' | 'tower' | 'pipeline' | 'domino' | 'eggdrop'
+     name: 'bridge' | 'tower' | 'domino' | 'eggdrop'
    renderProp(name) → небольшие «стикеры» для первого экрана
      egg | sheet | car | domino | pipe
 
@@ -22,9 +22,6 @@ const WOOD_D = '#C98A4B'
 const PAPER = '#FFFFFF'
 const PAPER_S = '#E9EEF8'
 const BALL = '#FF5A2C'
-
-type Pt = [number, number]
-type Seg = [number, number, number, number]
 
 /* ---------- общие детали ---------- */
 
@@ -111,7 +108,6 @@ export function injectSceneKeyframes() {
   })
 
   css += confettiKeyframes('dm', 50, 66, 74)
-  css += confettiKeyframes('pl', 66, 80, 88, 0.7, -14)
   css += confettiKeyframes('ed', 64, 76, 86)
 
   const style = document.createElement('style')
@@ -121,7 +117,7 @@ export function injectSceneKeyframes() {
 }
 
 /* =========================================================
-   Сцена 1 — «Крепкий мост»: мост между столами и машинка с грузом
+   Сцена 1 — «Мост»: мост между столами и машинка с грузом
    ========================================================= */
 
 function table(x1: number, x2: number) {
@@ -280,77 +276,7 @@ function tower(label: string) {
 }
 
 /* =========================================================
-   Сцена 3 — «Живой трубопровод»: шарик бежит по желобам в ведро
-   ========================================================= */
-
-interface Person { x: number; skin: string; hair: string; pipe: Seg; d: number }
-
-const PEOPLE: Person[] = [
-  { x: 78, skin: '#F2C7A5', hair: '#2E2B4F', pipe: [30, 200, 126, 210], d: 0 },
-  { x: 182, skin: '#C68B63', hair: '#1C1A33', pipe: [134, 216, 230, 226], d: -0.5 },
-  { x: 286, skin: '#F6D5BD', hair: '#D49A35', pipe: [238, 232, 334, 242], d: -1 },
-  { x: 390, skin: '#8A5A3C', hair: '#1C1A33', pipe: [342, 248, 438, 258], d: -1.5 },
-]
-
-function along([x1, y1, x2, y2]: Seg, t: number): Pt {
-  return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]
-}
-
-function arm(sx: number, sy: number, [hx, hy]: Pt) {
-  return `<line x1="${sx}" y1="${sy}" x2="${hx}" y2="${hy}" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>` +
-    `<line class="s-accent" x1="${sx}" y1="${sy}" x2="${hx}" y2="${hy}" stroke-width="7" stroke-linecap="round"/>`
-}
-
-function personBody(p: Person) {
-  const x = p.x
-  return `
-    <ellipse cx="${x}" cy="302" rx="30" ry="4" fill="${INK}" opacity=".1"/>
-    <rect x="${x - 14}" y="246" width="12" height="54" rx="6" fill="#2E2B4F" stroke="${INK}" stroke-width="3"/>
-    <rect x="${x + 2}" y="246" width="12" height="54" rx="6" fill="#2E2B4F" stroke="${INK}" stroke-width="3"/>
-    <rect class="f-accent" x="${x - 25}" y="186" width="50" height="70" rx="20" stroke="${INK}" stroke-width="3"/>
-    ${arm(x - 17, 203, along(p.pipe, 0.27))}${arm(x + 17, 203, along(p.pipe, 0.73))}
-    <g class="pl-head" style="animation-delay:${p.d}s">
-      <circle cx="${x}" cy="161" r="17" fill="${p.skin}" stroke="${INK}" stroke-width="3"/>
-      <path d="M${x - 17} 159 A17 17 0 0 1 ${x + 17} 159 C${x + 9} 150 ${x - 4} 148 ${x - 17} 159 Z" fill="${p.hair}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="${x - 6}" cy="165" r="2" fill="${INK}"/><circle cx="${x + 6}" cy="165" r="2" fill="${INK}"/>
-      <path d="M${x - 5} 171 Q${x} 175 ${x + 5} 171" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
-    </g>`
-}
-
-function pipe([x1, y1, x2, y2]: Seg) {
-  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>
-    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#F1F3F8" stroke-width="10.5" stroke-linecap="round"/>
-    <line x1="${x1 + 2}" y1="${y1 - 2.5}" x2="${x2 - 2}" y2="${y2 - 2.5}" stroke="#C5CDDB" stroke-width="3.5" stroke-linecap="round"/>`
-}
-
-function hands(p: Person) {
-  return [0.27, 0.73].map((t) => {
-    const [hx, hy] = along(p.pipe, t)
-    return `<circle cx="${hx}" cy="${hy}" r="6.5" fill="${p.skin}" stroke="${INK}" stroke-width="2.5"/>`
-  }).join('')
-}
-
-function pipeline(label: string) {
-  return wrap('pipeline', label, `
-    ${floorLine(10, 470, 302)}
-    ${PEOPLE.map(personBody).join('')}
-    ${PEOPLE.map((p) => pipe(p.pipe)).join('')}
-    ${PEOPLE.map(hands).join('')}
-    <g class="pl-ball">
-      <circle r="7.5" fill="${BALL}" stroke="${INK}" stroke-width="2.5"/>
-      <circle cx="-2.4" cy="-2.6" r="2.2" fill="#fff" opacity=".85"/>
-    </g>
-    <ellipse cx="459" cy="302" rx="20" ry="3.5" fill="${INK}" opacity=".1"/>
-    <path d="M443 272 H475 L471 300 H447 Z" fill="#FFC23D" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M446 284 H472" stroke="${INK}" stroke-width="2" opacity=".22"/>
-    <rect x="440" y="268" width="38" height="7" rx="3.5" fill="#FFD86E" stroke="${INK}" stroke-width="3"/>
-    ${confetti('pl', 459, 264, 6)}
-    ${sparkles([[40, 70, 0.9, 0], [250, 56, 0.7, 1.1], [440, 96, 0.8, 1.9]])}
-  `)
-}
-
-/* =========================================================
-   Сцена 4 — «Эффект домино»: костяшки → шарик → рампа → колокол
+   Сцена 3 — «Эффект домино»: костяшки → шарик → рампа → колокол
    ========================================================= */
 
 function domino(label: string) {
@@ -399,7 +325,7 @@ function domino(label: string) {
 
 
 /* =========================================================
-   Сцена 5 — «Спасите яйцо»: капсула с яйцом падает с 3 метров,
+   Сцена 4 — «Хрупкое яйцо»: капсула с яйцом падает с 3 метров,
    раскрывает парашют и мягко садится на мишень
    ========================================================= */
 
@@ -523,7 +449,7 @@ export type PropName = keyof typeof PROPS
 
 /* ---------- публичный API ---------- */
 
-const BUILDERS: Record<SceneName, (label: string) => string> = { bridge, tower, pipeline, domino, eggdrop }
+const BUILDERS: Record<SceneName, (label: string) => string> = { bridge, tower, domino, eggdrop }
 
 export function renderScene(name: SceneName, label = ''): string {
   return BUILDERS[name]?.(label) ?? ''

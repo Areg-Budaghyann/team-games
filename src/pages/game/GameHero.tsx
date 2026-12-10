@@ -62,7 +62,7 @@ export function GameHero({ game: g, tx, onBook, onWatch }: Props) {
               ))}
             </motion.div>
 
-            {/* Размер подобран так, чтобы самое длинное слово («трубопровод») помещалось в колонку от 320 px */}
+            {/* Размер подобран так, чтобы слово до 11 букв (например, «трубопровод») помещалось в колонку от 320 px */}
             <h1 className="mt-6 overflow-hidden pb-[0.1em] font-display text-[clamp(2rem,9.6vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.035em] lg:text-[clamp(3rem,5.1vw,4.25rem)]">
               <motion.span className="block" initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.1, ease: EASE }}>
                 {tx.name}

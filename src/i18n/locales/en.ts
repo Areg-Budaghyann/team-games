@@ -5,7 +5,7 @@ import type { Locale } from './ru'
 export const en: Locale = {
   meta: {
     title: '{brand} — team-building games for corporate events',
-    description: 'Five hands-on indoor team games for corporate events: a car-carrying bridge, an egg drop, a paper skyscraper, a human pipeline and a giant domino chain reaction. We bring the props, the host and the prizes.',
+    description: 'Four hands-on indoor team games for corporate events: a car-carrying bridge, a fragile egg in free fall, a paper skyscraper and a giant domino chain reaction. We bring the props, the host and the prizes.',
   },
   nav: {
     games: 'Games',
@@ -23,7 +23,7 @@ export const en: Locale = {
     eyebrow: 'Indoor team building · 10–300 people',
     title: 'Gather your team.',
     titleAccent: 'Build the impossible.',
-    subtitle: 'Five hands-on team games for corporate events in any venue: a bridge for a remote-control car, a three-metre egg drop, a paper skyscraper, a human pipeline and an office-wide chain reaction. We bring the props, host the game and crown the winners.',
+    subtitle: 'Four hands-on team games for corporate events in any venue: a bridge for a remote-control car, a three-metre egg drop, a paper skyscraper and an office-wide chain reaction. We bring the props, host the game and crown the winners.',
     ctaPrimary: 'Choose a game',
     ctaSecondary: 'Get a quote',
     ring: 'team games • for corporate events • ',
@@ -35,7 +35,7 @@ export const en: Locale = {
   },
   marquee: ['Team spirit', 'Creativity', 'Strategy', 'Movement', 'Trust', 'Engineering', 'Excitement', 'Belly laughs'],
   stats: [
-    { value: '5', label: 'games for any venue' },
+    { value: '4', label: 'games for any venue' },
     { value: '10–300', label: 'people at once' },
     { value: '45–180', label: 'minutes per game' },
     { value: '100%', label: 'of the props are on us' },
@@ -53,7 +53,7 @@ export const en: Locale = {
   gamesSection: {
     eyebrow: 'pick one',
     title: 'Our games',
-    text: 'Every game is a ready-made 45–180 minute scenario: briefing, build or race, final test and awards. Book one, or combine several into a tournament.',
+    text: 'Every game is a ready-made 45–180 minute scenario: briefing, build, final test and awards. Book one, or combine several into a tournament.',
     filterLabel: 'Filter by game type',
     empty: 'No games in this category yet.',
   },
@@ -64,7 +64,7 @@ export const en: Locale = {
   },
   bundle: {
     title: 'Grand Tournament',
-    text: 'Combine 2–5 games into one tournament: overall standings, a cup for the winning team and up to 15% off.',
+    text: 'Combine 2–4 games into one tournament: overall standings, a cup for the winning team and up to 15% off.',
     cta: 'Build a tournament',
   },
   how: {
@@ -92,9 +92,9 @@ export const en: Locale = {
     eyebrow: 'questions',
     title: 'Frequently asked questions',
     items: [
-      { q: 'How much space do we need?', a: 'It depends on the game and the headcount. For a group of 20, a 40–60 m² room is usually enough. Egg Drop needs 3 m of height — a tall room, a balcony or a staircase will do. Human Pipeline needs a track of 15 m or more; Domino Effect needs tables (we can bring ours).' },
-      { q: 'Can we play several games at one event?', a: 'Yes. We’ll put together a tournament of 2–5 games with overall standings, one host and a single awards ceremony. Book three or more games and get up to 15% off.' },
-      { q: 'Do players need to be fit?', a: 'No. The games suit any age and fitness level. Human Pipeline is the most active one, but even there coordination matters more than speed.' },
+      { q: 'How much space do we need?', a: 'It depends on the game and the headcount. For a group of 20, a 40–60 m² room is usually enough. Fragile Egg needs 3 m of height — a tall room, a balcony or a staircase will do. Domino Effect needs tables (we can bring ours).' },
+      { q: 'Can we play several games at one event?', a: 'Yes. We’ll put together a tournament of 2–4 games with overall standings, one host and a single awards ceremony. Book three or more games and get up to 15% off.' },
+      { q: 'Do players need to be fit?', a: 'No. The games suit any age and fitness level: teamwork matters more than speed or strength.' },
       { q: 'Do you come to us?', a: 'Yes — to your office, conference room, hotel or out-of-town venue. All we need is a room of the right size.' },
       { q: 'How far in advance should we book?', a: 'Ideally 2–3 weeks ahead. We also take last-minute requests — message us and we’ll check availability.' },
       { q: 'What if the egg breaks?', a: 'Then the finale was a success! We always bring floor protection and spare eggs.' },
@@ -193,7 +193,7 @@ export const en: Locale = {
   /* ---------- GAMES ---------- */
   games: {
     'strong-bridge': {
-      name: 'Strong Bridge',
+      name: 'Bridge',
       tagline: 'Build a bridge that can carry the car. Then add some cargo.',
       short: 'Teams build a bridge between two tables out of skewers, craft sticks and paper. A remote-control car drives across, carrying more cargo with every run. Whose bridge holds the most?',
       about: [
@@ -260,40 +260,6 @@ export const en: Locale = {
       ],
       skills: ['Creativity', 'Planning', 'Rapid prototyping', 'Communication'],
     },
-    'human-pipeline': {
-      name: 'Human Pipeline',
-      tagline: 'The ball must never stop, never drop, never roll back.',
-      short: 'Every player holds a short open half-pipe. Together the team moves a ball across the room and into a bucket at the finish. Nobody may walk while the ball is in their pipe!',
-      about: [
-        'Each player gets a short open half-pipe. The team’s job is to move a ball from the start to a bucket at the finish across the room, passing it from pipe to pipe.',
-        'The rules are strict: you can’t walk with the ball in your pipe, you can’t touch the ball, and the ball can’t stop or roll backwards. Drop it — back to the start. So the team constantly reorganises: pass the ball, then run to the end of the line. Lots of movement, laughter and a shared cheer when the ball finally clinks into the bucket.',
-      ],
-      weBring: [
-        'PVC half-pipes, 30–40 cm long — one per player',
-        'Balls of different difficulty: glass marbles, steel balls, golf balls',
-        'Finish buckets, cones and track markings',
-        'Obstacles: tunnels, steps and turns',
-      ],
-      youProvide: [
-        'A hall or corridor at least 15 m long',
-        'No need to clear the furniture — we use it as obstacles',
-        'Comfortable shoes for the players',
-      ],
-      steps: [
-        { title: 'Briefing & warm-up', time: '10 min', text: 'Rules, teams of 6–12 and three minutes of practice passes.' },
-        { title: 'Strategy', time: '5 min', text: 'The team decides the order and how to rotate quickly.' },
-        { title: 'Run 1', time: '10 min', text: 'A glass marble on a straight track — against the clock.' },
-        { title: 'Run 2', time: '15 min', text: 'The track gets harder: turns, height changes and obstacles. Heavier, faster balls.' },
-        { title: 'Final', time: '10 min', text: 'The all-balls relay: how many balls can the team deliver in 5 minutes? Then the awards.' },
-      ],
-      winner: 'Teams score points for every ball delivered: glass marble — 5, steel ball — 10, golf ball — 15. Drop it and the ball goes back to the start. The team with the most points wins.',
-      variations: [
-        'Silence: no talking during the run',
-        'Blind spots: some players wear blindfolds',
-        'One goal: all teams build a single long pipeline together',
-      ],
-      skills: ['Coordination', 'Communication', 'Quick reactions', 'Energy & movement'],
-    },
     'domino-effect': {
       name: 'Domino Effect',
       tagline: 'Every team builds a piece. Together — one giant chain reaction.',
@@ -330,7 +296,7 @@ export const en: Locale = {
       skills: ['Problem solving', 'Cross-team collaboration', 'Creativity', 'Attention to detail'],
     },
     'egg-drop': {
-      name: 'Egg Drop',
+      name: 'Fragile Egg',
       tagline: 'A three-metre free fall. The egg has to survive.',
       short: 'A raw egg is released from a height of three metres and falls freely — no throwing, no strings. Teams build a structure out of straws, paper, tape and balloons that softens the impact and lands the egg in one piece.',
       about: [

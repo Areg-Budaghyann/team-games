@@ -33,17 +33,14 @@
 .tw-flag { transform-box: fill-box; transform-origin: 0 50%; animation: sc-flag .9s ease-in-out infinite alternate; }
 .tw-check { transform-box: fill-box; transform-origin: center; animation: tw-check 8s ease infinite; }
 
-/* Трубопровод */
-.pl-ball { transform: translate(182px, 211px); animation: pl-ball 7s linear infinite; }
-.pl-head { animation: sc-bob .9s ease-in-out infinite alternate; }
-.pl-conf, .dm-conf, .ed-conf {
+/* Конфетти */
+.dm-conf, .ed-conf {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
   animation-timing-function: ease-out;
   animation-iteration-count: infinite;
 }
-.pl-conf { animation-duration: 7s; }
 .dm-conf { animation-duration: 8s; }
 .ed-conf { animation-duration: 6s; }
 
@@ -59,7 +56,7 @@
 .dm-bell { transform-box: fill-box; transform-origin: 50% 0; animation: dm-bell 8s ease-in-out infinite; }
 .dm-arcs { opacity: 0; animation: dm-arcs 8s linear infinite; }
 
-/* Спасите яйцо: цикл 6 с — висит, свободно падает, раскрывает парашют, садится */
+/* Хрупкое яйцо: цикл 6 с — висит, свободно падает, раскрывает парашют, садится */
 .ed-drop {
   transform-box: view-box;
   transform-origin: 0 0;
@@ -99,21 +96,6 @@
   64%       { transform: scale(1.18); opacity: 1; }
   67%, 88%  { transform: scale(1); opacity: 1; }
   92%, 100% { transform: scale(0); opacity: 0; }
-}
-
-@keyframes pl-ball {
-  0%        { transform: translate(38px, 191px); opacity: 0; }
-  5%        { opacity: 1; }
-  9%        { transform: translate(38px, 191px); }
-  20%       { transform: translate(118px, 199px); }
-  23%       { transform: translate(142px, 207px); }
-  34%       { transform: translate(222px, 215px); }
-  37%       { transform: translate(246px, 223px); }
-  48%       { transform: translate(326px, 231px); }
-  51%       { transform: translate(350px, 239px); }
-  62%       { transform: translate(430px, 247px); }
-  65%       { transform: translate(452px, 260px); opacity: 1; }
-  68%, 100% { transform: translate(459px, 284px); opacity: 0; }
 }
 
 @keyframes dm-ball {
@@ -179,7 +161,6 @@
 @keyframes sc-spin { to { transform: rotate(360deg); } }
 @keyframes sc-wobble { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 @keyframes sc-blink { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
-@keyframes sc-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
 @keyframes sc-drift {
   0%, 100% { transform: translate(0, 0) rotate(-12deg); }
   50%      { transform: translate(8px, -12px) rotate(10deg); }

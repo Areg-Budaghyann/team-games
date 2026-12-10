@@ -11,11 +11,14 @@ import { useI18n } from '../../i18n/context'
 import { cn } from '../../lib/format'
 import { useSectionNav } from '../../lib/useSectionNav'
 
+/** Показываем только категории, в которых есть хотя бы одна игра */
+const FILTERS = CATEGORIES.filter((c) => c === 'all' || GAMES.some((g) => (g.categories as readonly string[]).includes(c)))
+
 function Filters({ value, onChange }: { value: CategoryFilter; onChange: (c: CategoryFilter) => void }) {
   const { L } = useI18n()
   return (
     <div role="group" aria-label={L.gamesSection.filterLabel} className="flex flex-wrap gap-1 self-start rounded-full bg-white p-1.5 ring-1 ring-line lg:self-auto">
-      {CATEGORIES.map((c) => {
+      {FILTERS.map((c) => {
         const active = c === value
         return (
           <button

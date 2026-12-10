@@ -8,13 +8,13 @@
    2) добавьте блок текстов с тем же id в КАЖДЫЙ файл локали
       (TypeScript подскажет, если где-то забыли);
    3) scene — одна из иллюстраций в src/components/scenes/scenes.ts
-      ('bridge' | 'tower' | 'pipeline' | 'domino' | 'eggdrop') или ваша новая.
+      ('bridge' | 'tower' | 'domino' | 'eggdrop') или ваша новая.
    ========================================================= */
 
 import type { CSSProperties } from 'react'
 
 export type Category = 'creative' | 'strategy' | 'active'
-export type SceneName = 'bridge' | 'tower' | 'pipeline' | 'domino' | 'eggdrop'
+export type SceneName = 'bridge' | 'tower' | 'domino' | 'eggdrop'
 
 export interface Video {
   /** id из ссылки youtube.com/watch?v=<id> */
@@ -76,21 +76,6 @@ export const GAMES = [
       { id: 'Vxkkmnde9ps', author: 'Soft Skills Rock', title: 'Newspaper Tower — Team Building Activity' },
       { id: 'mjESSJkDn3Y', author: 'IKUSA TUBE', title: 'Paper Tower: 30 sheets of A4, 5 minutes' },
       { id: 'lk41Fe1WK6Q', author: 'UCD Teaching & Learning', title: 'Paper Tower Challenge' },
-    ],
-  },
-  {
-    id: 'human-pipeline',
-    scene: 'pipeline',
-    accent: '#12B886', accentSoft: '#D3F4E7', accentInk: '#08795A', accentGlow: '#5BE0B3',
-    categories: ['active', 'strategy'],
-    players: { min: 10, max: 120 },
-    teamSize: { min: 6, max: 12 },
-    duration: { min: 45, max: 60 },
-    space: 50,
-    price: { from: 350, groupUpTo: 20, perExtra: 12 },
-    videos: [
-      { id: 'ZctYuv1GgPY', author: 'Sieger Group', title: 'Pipeline or Marble Run — Team Building Activity' },
-      { id: 'ti1KSYaxES8', author: 'Uttarakhand YATRA', title: 'Pipeline Team Building Activity' },
     ],
   },
   {

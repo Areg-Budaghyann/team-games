@@ -4,9 +4,9 @@
 
 ## 1. Игры, которые уже на сайте
 
-### «Крепкий мост» — мост для радиоуправляемой машинки (ваша игра №1)
+### «Мост» — мост для радиоуправляемой машинки (ваша игра №1, раньше «Крепкий мост»)
 Декабрь 2026: яйцо из этой игры убрано. Суть — построить мост, который выдержит машинку,
-а после каждого успешного заезда на неё добавляют груз. Яйцо переехало в отдельную игру «Спасите яйцо».
+а после каждого успешного заезда на неё добавляют груз. Яйцо переехало в отдельную игру «Хрупкое яйцо».
 - **TeamBonding — Building Bridges**: команды строят мост, по которому должна проехать
   большая радиоуправляемая машина. 40–500 участников, 2,5–4 часа.
   https://www.teambonding.com/programs/building-bridges
@@ -18,7 +18,7 @@
   https://www.unomaha.edu/academic-affairs/ne-stem-for-u/ne-stem-4u-activities/engineering---building-bridges.pdf ·
   https://www.cmu.edu/gelfand/lgc-educational-media/bridges-and-structural-engineering/bridge-lessonplans/building-challenge.html
 
-### «Спасите яйцо» — Egg Drop Challenge (ваша игра №5, декабрь 2026)
+### «Хрупкое яйцо» — Egg Drop Challenge (декабрь 2026, раньше «Спасите яйцо»)
 Классический формат: сырое яйцо отпускают с высоты (у вас — 3 метра, свободное падение без броска),
 команды строят из трубочек, бумаги, скотча, шариков и пакетов конструкцию, которая смягчит приземление.
 Обычно команды по 3–5 человек, яйцо должно приземлиться без трещин, высота и способ сброса одинаковы для всех.
@@ -38,14 +38,6 @@
 - Видео (Япония): только бумага А4, 30 листов, 5 минут — ровно ваши правила. https://www.youtube.com/watch?v=mjESSJkDn3Y
 - Видео: Paper Tower Challenge в университете (320 студентов). https://www.youtube.com/watch?v=lk41Fe1WK6Q
 
-### «Живой трубопровод» — Pipeline Challenge (выбрал для сайта)
-У каждого короткий открытый желоб; команда переправляет шарик в ведро, идти с шариком
-нельзя. Физическая активность, координация, перестроения. Дешёвый реквизит (ПВХ-трубы).
-- https://www.teampedia.net/wiki/The_Pipeline_Challenge
-- https://ventureteambuilding.co.uk/pipeline-team-building-activity
-- Готовый набор: https://trainerswarehouse.com/products/pipeline-challenge
-- Видео: https://www.youtube.com/watch?v=ZctYuv1GgPY · https://www.youtube.com/watch?v=ti1KSYaxES8
-
 ### «Эффект домино» — Chain Reaction (выбрал для сайта)
 Каждая команда строит свой участок цепной реакции, в финале всё соединяется и запускается
 одной костяшкой. Это большой финальный формат на 20–300 человек, «вау» для всей компании.
@@ -55,8 +47,8 @@
 - Видео (Rayong Marriott): https://www.youtube.com/watch?v=NFPw9CKxOi0
 - Видео (Montée, Domino Day): https://www.youtube.com/watch?v=Dq2UR-gCsYM
 
-**Почему эти две.** Ваши игры инженерные и креативные. «Трубопровод» добавляет физическую
-активность, «Домино» — решение задач и взаимодействие всех команд сразу. Вместе получается линейка
+**Почему «Домино».** Ваши игры инженерные и креативные. «Домино» добавляет решение задач
+и взаимодействие всех команд сразу. Вместе получается линейка
 от короткого разогрева (45 мин) до большого финала (2–3 часа).
 
 ## 2. Другие кандидаты для каталога
@@ -75,6 +67,14 @@
 
 Подборки по теме: https://www.workhuman.com/blog/team-building-problem-solving-activities/ ·
 https://bestcorporateevents.com/indoor-team-building-activities
+
+### Убрано с сайта: «Живой трубопровод» — Pipeline Challenge (декабрь 2026)
+У каждого короткий открытый желоб; команда переправляет шарик в ведро, идти с шариком
+нельзя. Физическая активность, координация, перестроения. Дешёвый реквизит (ПВХ-трубы).
+- https://www.teampedia.net/wiki/The_Pipeline_Challenge
+- https://ventureteambuilding.co.uk/pipeline-team-building-activity
+- Готовый набор: https://trainerswarehouse.com/products/pipeline-challenge
+- Видео: https://www.youtube.com/watch?v=ZctYuv1GgPY · https://www.youtube.com/watch?v=ti1KSYaxES8
 
 ## 3. Наблюдения для продаж
 - Конкуренты продают такие игры пакетами с ведущим и реквизитом, на группы от 20–40 человек,
